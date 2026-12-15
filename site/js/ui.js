@@ -5,7 +5,7 @@ import {
   MAX_PLAYERS, TIMER_CHOICES, VERDICT_LABELS, TRAP, frenchTypography, explanationFor, normalizeCode, cellLabel, answersLabel,
   isTrap, boardState, fullDeckPlan, dealFullDeck, answerGrid, expectedCells, occupiedBefore, resolvePlacement, choiceLabel,
   isValidCode, deckStats, maxCardsPerPlayer, clampCardsPerPlayer, nextPlayer, playedCounts, resultList, secondsLeft,
-  teamScore, playerScores, podium, mistakes, formatPercent, asList, verdict, shuffle, drawTrainingDeck,
+  teamScore, playerScores, podium, mistakes, formatPercent, asList, verdict, shuffle, drawTrainingDeck, breakdown, weakestGroup
 } from './game-core.js?v=__VERSION__';
 import { createGrid } from './grid.js?v=__VERSION__';
 import { activePlayers, isConnected, effectiveCardsPerPlayer, hostReactions } from './game-store.js?v=__VERSION__';
@@ -916,6 +916,27 @@ export async function startApp(gameStore, { deck, cards }) {
       : 'Score : aucune carte jouée';
   }
 
+  /** Fin d'entraînement : score par groupe, et le groupe à revoir en priorité. */
+  function renderBreakdown(results) {
+    const groups = breakdown(results, cardsById);
+    $('breakdown-panel').hidden = groups.length === 0;
+    $('breakdown').replaceChildren(...groups.map((group) => {
+      const li = document.createElement('li');
+      const pct = group.percent ?? 0;
+      li.className = pct >= 75 ? 'is-good' : 'is-weak';
+      li.innerHTML = `<span class="bd-label"></span><span class="bd-bar" aria-hidden="true"><i style="width:${pct}%"></i></span><span class="bd-value"></span>`;
+      li.querySelector('.bd-label').textContent = group.label;
+      li.querySelector('.bd-value').textContent = `${formatPercent(group.percent)} · ${group.count} carte${group.count > 1 ? 's' : ''}`;
+      return li;
+    }));
+    const weak = weakestGroup(groups);
+    $('breakdown-tip').textContent = weak
+      ? (weak.id === 'trap'
+        ? 'À revoir en priorité : les cartes pièges, qui ne figurent pas dans le Scrum Guide. Rejouez vos erreurs.'
+        : `À revoir en priorité : ${weak.label}. Rejouez vos erreurs, ou relisez ce que le Scrum Guide dit de cet événement.`)
+      : groups.length ? 'Aucun point faible : tout est au-dessus de 75 %.' : '';
+  }
+
   function renderSoloEnd() {
     showScreen('end');
     const score = teamScore(solo.results);
@@ -927,6 +948,7 @@ export async function startApp(gameStore, { deck, cards }) {
     $('my-score').hidden = true;
     $('podium-panel').hidden = true;
     renderRecap(solo.results, { withNames: false });
+    renderBreakdown(solo.results);
     renderAnswers(solo.results);
     $('recap-none').textContent = 'Aucune erreur, bravo !';
     $('end-actions').hidden = true;

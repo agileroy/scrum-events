@@ -62,3 +62,7 @@ Chaque push sur `main` lance les tests, publie les règles Firebase puis publie 
 ## Méthode
 
 Le projet suit le développement piloté par les spécifications avec [OpenSpec](https://github.com/Fission-AI/OpenSpec) : `openspec/specs/` décrit le comportement attendu, `openspec/changes/` les changements en cours. Commandes Claude Code : `/opsx:explore`, `/opsx:propose`, `/opsx:apply`, `/opsx:archive`.
+
+## Points forts et points à revoir
+
+À la fin d'un entraînement, le score est détaillé par événement (Sprint, Sprint Planning, Daily Scrum, Sprint Review, Sprint Retrospective, cartes pièges) : une carte compte pour chacun des groupes de sa bonne réponse. Le groupe le plus faible sous 75 % est signalé « À revoir en priorité » ; « Rejouer mes erreurs » relance les cartes ratées.
