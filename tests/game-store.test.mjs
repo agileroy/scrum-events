@@ -230,7 +230,10 @@ test('arrivée tardive : limitée par les cartes non distribuées', async () => 
   await new Promise((r) => setImmediate(r));
   const room = t.room(code);
   assert.equal(room.players.marc.quota, 4);
-  assert.equal(room.meta.hands.marc.filter(isTrap).length, 1);
+  // 3 pièges sur les 16 cartes distribuées (20 %) : il reste 2 pièges et 2 autres cartes, la main est complétée par un piège
+  assert.equal(room.meta.hands.marc.length, 4);
+  assert.equal(room.meta.hands.marc.filter(isTrap).length, 2);
+  assert.ok(!isTrap(room.meta.hands.marc[0]));
 });
 
 test('participant retiré : ses cartes ne sont plus jouées', async () => {

@@ -5,7 +5,7 @@ import {
   MAX_PLAYERS, TIMER_CHOICES, VERDICT_LABELS, TRAP, frenchTypography, explanationFor, normalizeCode, cellLabel, answersLabel,
   isTrap, boardState, fullDeckPlan, dealFullDeck, answerGrid, expectedCells, occupiedBefore, resolvePlacement, choiceLabel,
   isValidCode, deckStats, maxCardsPerPlayer, clampCardsPerPlayer, nextPlayer, playedCounts, resultList, secondsLeft,
-  teamScore, playerScores, podium, mistakes, formatPercent, asList, verdict, shuffle, drawTrainingDeck, breakdown, weakestGroup
+  teamScore, playerScores, podium, mistakes, formatPercent, asList, verdict, shuffle, drawTrainingDeck, breakdown, weakestGroup, orderWithTraps
 } from './game-core.js?v=__VERSION__';
 import { createGrid } from './grid.js?v=__VERSION__';
 import { activePlayers, isConnected, effectiveCardsPerPlayer, hostReactions } from './game-store.js?v=__VERSION__';
@@ -980,7 +980,8 @@ export async function startApp(gameStore, { deck, cards }) {
   });
   $('replay-mistakes').addEventListener('click', () => {
     const ids = mistakes(solo.results, cardsById).map((mistake) => mistake.cardId);
-    if (ids.length) startSolo(shuffle(ids));
+    // Même règle qu'au tirage : pas de piège en premier, ni deux de suite.
+    if (ids.length) startSolo(orderWithTraps(ids.filter((id) => !(isTrap(cardsById[id]))), ids.filter((id) => isTrap(cardsById[id]))));
   });
   $('new-training').addEventListener('click', () => {
     startSolo(trainingIds());
