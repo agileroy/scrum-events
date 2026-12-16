@@ -19,6 +19,16 @@ Jeu de formation PSM / PSPO sur les événements Scrum, en temps réel et sans p
 - **Fin de partie** : score de l'équipe, podium des trois meilleurs pourcentages, récapitulatif des erreurs et **grille complète** (l'antisèche des événements).
 - Les salles sont **supprimées au bout de 24 heures** (par le navigateur du prochain formateur qui crée une partie), ou à tout moment par leur formateur.
 
+## Mode défi
+
+Dans la salle d'attente, le formateur choisit le **mode de jeu** : « Tour par tour » (ci-dessus, par défaut) ou **« Défi »** :
+
+- le formateur règle le **nombre de cartes**, de 5 à tout le paquet (10 par défaut) : **les mêmes pour tout le monde**, dans le même ordre, avec environ 20 % de pièges et **au moins un**, jamais en premier ni deux de suite ;
+- chacun place les cartes **dans sa propre grille, à son rythme** sur son téléphone (la colonne suffit ; glisser-déposer, ou toucher puis valider), **sans correction** avant la fin : la grille reste face cachée ;
+- l'écran projeté montre le chrono, la progression de chacun et le QR code pour un retardataire (il joue les mêmes cartes, chrono lancé à son arrivée) ; le formateur peut terminer le défi à tout moment (les cartes sans réponse comptent fausses) ;
+- **quand tout le monde a terminé**, les résultats s'affichent : score de l'équipe, **podium**, classement complet, cartes les moins réussies avec les colonnes choisies à tort, et la grille complète ; chacun voit son rang, ses erreurs expliquées et ses cartes justes dans la grille ;
+- classement au nombre de cartes justes, puis **au chrono en cas d'égalité** : temps entre le lancement (ou l'arrivée) et la dernière réponse, horodaté par le serveur.
+
 ## Entraînement seul
 
 Depuis l'accueil, « S'entraîner seul » lance une partie sans formateur ni code : 10 cartes par défaut (environ 20 % de pièges, jamais en premier ni deux de suite), ou « Tout le paquet » (les 22 notions et 1 piège), même déroulé sans chrono, puis score, erreurs, grille complète et **« Rejouer mes erreurs »**. Tout se passe dans le navigateur, sans Firebase.
